@@ -1,0 +1,269 @@
+<title>Skyward, My Friend</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Skyward, My Friend is a walking RPG by Creative Lion. Every real step moves your hiker up the trail, finds loot and clears expeditions.">
+<meta property="og:title" content="Skyward, My Friend">
+<meta property="og:description" content="A walking RPG where every real step moves your hiker up the trail.">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@1&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: a single trail climbing down the page. Full-bleed hero at dawn, then the loop beside the gameplay phone,
+   expeditions as a row of landmark plates, gear in rarity frames, and a campfire-dark sign-off with Discord and contact. */
+:root{
+  --night:#110f0c;      /* page ground: cold iron at night */
+  --panel:#1b1814;      /* raised surfaces */
+  --line:#3a3127;       /* hairlines, frames */
+  --parch:#ece0c4;      /* body text, parchment */
+  --mute:#a3947b;       /* secondary text */
+  --ember:#e2b062;      /* accent: lantern gold */
+  --ember-deep:#b9772c;
+  --unique:#d9862b;--epic:#9a5be0;--rare:#d8c35a;
+  --display:"IM Fell English SC",Georgia,"Times New Roman",serif;
+  --flavor:"IM Fell English",Georgia,serif;
+  --body:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--parch);font-family:var(--body);font-size:18px;line-height:1.6;margin:0}
+a{color:var(--ember)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;color:var(--parch)}
+.eyebrow{font-family:var(--body);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember)}
+.lede{color:var(--mute);max-width:60ch;margin:12px 0 0}
+section{padding-block:clamp(64px,9vw,112px)}
+
+/* top bar */
+.top{position:absolute;inset:0 0 auto;z-index:3}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.mark{font-family:var(--display);font-size:22px;color:var(--parch);text-decoration:none;text-shadow:0 2px 8px #000}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none;border-radius:6px;padding:13px 22px;border:1px solid var(--ember);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn.solid{background:var(--ember);color:#1d1408}
+.btn.solid:hover{background:#f0c77f}
+.btn.ghost{background:#0008;color:var(--parch);border-color:#e2b06288}
+.btn.ghost:hover{border-color:var(--ember);color:var(--ember)}
+.btn.small{padding:9px 16px;font-size:14px}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero{position:relative;min-height:clamp(560px,86vh,860px);display:flex;align-items:flex-end;padding:0;overflow:hidden;isolation:isolate}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#110f0c66 0%,#110f0c00 30%,#110f0c88 62%,var(--night) 100%),linear-gradient(90deg,#110f0ccc 0%,#110f0c33 55%,#110f0c00 80%)}
+.hero .wrap{width:100%;padding-block:0 clamp(48px,8vw,96px)}
+.hero h1{font-size:clamp(56px,10vw,128px);line-height:.92;color:#f3e7cb;text-shadow:0 4px 30px #000c}
+.hero h1 span{display:block;color:var(--ember)}
+.hero h1.logo{line-height:0;margin-left:-8px}
+.hero h1.logo img{width:min(680px,100%);height:auto;filter:drop-shadow(0 6px 24px #000c)}
+.hero p.tag{font-family:var(--flavor);font-style:italic;font-size:clamp(20px,2.4vw,26px);max-width:34ch;margin:18px 0 28px;color:#e8dcc0;text-shadow:0 2px 10px #000}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.soon{font-size:15px;color:var(--mute);margin-top:18px;display:flex;align-items:center;gap:8px}
+.soon b{color:var(--parch);font-weight:500}
+@media (prefers-reduced-motion:no-preference){
+  .hero img.bg{animation:dawn 2.4s ease-out both}
+  @keyframes dawn{from{transform:scale(1.04);filter:brightness(.7)}to{transform:none;filter:none}}
+}
+
+/* loop + video */
+.loop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,80px);align-items:center}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+.steps .n{font-family:var(--display);font-size:30px;line-height:1;color:var(--ember);width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--panel)}
+.steps h3{font-size:24px;line-height:1.2}
+.steps p{margin:4px 0 0;color:var(--mute);font-size:17px}
+.again{margin-top:22px;font-family:var(--flavor);font-style:italic;color:var(--ember);font-size:19px}
+.phone{width:min(330px,80vw);aspect-ratio:9/16;border-radius:38px;padding:10px;background:linear-gradient(160deg,#2c2620,#0c0b09);border:1px solid #4a3f31;box-shadow:0 30px 80px #000c,0 0 0 1px #000 inset;max-width:100%}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:29px;display:block;background:#000}
+.vcap{margin-top:12px;text-align:center;font-size:14px;color:var(--mute)}
+
+/* expeditions */
+.exp{background:linear-gradient(180deg,var(--night),#16120e 40%,var(--night))}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.plate{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/2;border:1px solid var(--line);max-width:100%}
+.plate img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.plate:hover img{transform:scale(1.04)}
+.plate figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,#000d);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.plate b{font-family:var(--display);font-weight:400;font-size:21px;color:#f3e7cb}
+.plate small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);white-space:nowrap}
+
+/* gear */
+.gear{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:36px}
+.item{margin:0;display:flex;flex-direction:column;gap:10px}
+.frame{position:relative;overflow:hidden;aspect-ratio:1;border-radius:4px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--r) 26%,#1d1a16),#15130f 75%);border:1px solid color-mix(in srgb,var(--r) 55%,#2a241c);box-shadow:inset 0 0 0 3px #0007,0 8px 24px #0008;max-width:100%}
+.frame img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 6px 10px #000a)}
+.item.epic .frame{--r:var(--epic);box-shadow:inset 0 0 0 3px #0007,0 0 24px #9a5be044}
+.item.unique .frame{--r:var(--unique)}
+.item figcaption{font-size:15px;line-height:1.3}
+.item figcaption span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.item.epic span{color:var(--epic)}.item.unique span{color:var(--unique)}
+.rarities{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--mute)}
+.rarities i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+
+/* join */
+.join{border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,#2a1d10 0%,var(--night) 60%)}
+.joinbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
+.card h3{font-size:26px}
+.card p{color:var(--mute);margin:6px 0 18px;font-size:17px}
+.mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mail code{font-family:var(--body);font-size:18px;background:#0006;border:1px solid var(--line);border-radius:6px;padding:10px 14px;user-select:all;color:var(--parch);min-width:0;overflow-wrap:anywhere}
+.copied{font-size:14px;color:var(--ember);min-height:1.4em;margin-top:6px}
+.pending{font-size:15px;color:var(--mute);font-style:italic}
+
+footer{border-top:1px solid var(--line);padding-block:36px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.studio{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--parch)}
+.studio img{width:84px;height:auto}
+.studio b{font-family:var(--display);font-weight:400;font-size:22px;display:block;line-height:1}
+.studio b em{font-style:normal;color:#ff7a22}
+.studio small{color:var(--mute);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+footer p{margin:0;color:var(--mute);font-size:14px}
+
+@media (max-width:900px){
+  .loop{grid-template-columns:1fr}
+  .loop .phonecol{justify-self:center}
+  .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gear{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .joinbox{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .plates{grid-template-columns:1fr}
+  .top .btn{display:none}
+  .hero{min-height:600px}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Skyward, My Friend</a>
+    <a class="btn ghost small js-discord" href="#join">Join the Discord</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="bg" src="assets/hero.webp" alt="A lone hiker on a ridge trail above a sea of clouds at sunrise">
+    <div class="wrap">
+      <p class="eyebrow">A walking RPG by Creative Lion</p>
+      <h1 class="logo"><img src="assets/skyward-logo.webp" alt="Skyward, My Friend" width="1400" height="314"></h1>
+      <p class="tag">Every real step you take moves your hiker further up the trail.</p>
+      <div class="cta">
+        <a class="btn solid" href="#play">Watch it in play</a>
+        <a class="btn ghost js-discord" href="#join">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.2 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1L17.8 21a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.5-13.6ZM8.1 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+          Join the Discord
+        </a>
+      </div>
+      <p class="soon">Coming soon to <b>Google Play</b></p>
+    </div>
+  </section>
+
+  <section id="play">
+    <div class="wrap loop">
+      <div>
+        <p class="eyebrow">How it plays</p>
+        <h2>Your walk is the adventure</h2>
+        <p class="lede">The game runs on the steps your phone already counts. There is nothing to tap through to make progress: you walk, and your hiker walks with you.</p>
+        <ol class="steps">
+          <li><span class="n">I</span><div><h3>Walk</h3><p>Your daily steps fill the ring, keep your streak alive and move your current expedition forward.</p></div></li>
+          <li><span class="n">II</span><div><h3>Find</h3><p>Gear drops while you walk: Magic, Rare, Set, Unique and the rare Epic, each roll different from the last.</p></div></li>
+          <li><span class="n">III</span><div><h3>Equip</h3><p>Fit your hiker across twelve slots, enchant your gear, learn skills and bring a pet and companions along.</p></div></li>
+          <li><span class="n">IV</span><div><h3>Conquer</h3><p>Meet an expedition's demands for cold, heat, wind and strength, then walk it to claim uniques found nowhere else.</p></div></li>
+        </ol>
+        <p class="again">Then lace up and walk again tomorrow.</p>
+      </div>
+      <div class="phonecol">
+        <div class="phone">
+          <video src="assets/gameplay.mp4" poster="assets/poster.jpg" controls muted playsinline preload="metadata" aria-label="Gameplay recording of Skyward, My Friend"></video>
+        </div>
+        <p class="vcap">Recorded in the game, 1:48</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="exp">
+    <div class="wrap">
+      <p class="eyebrow">Expeditions</p>
+      <h2>Nineteen trails from level 1 to 60</h2>
+      <p class="lede">Each expedition asks for a number of steps in a set number of days, and gear strong enough for its weather. Clear it and it rests for a few days before you can walk it again.</p>
+      <div class="plates">
+        <figure class="plate"><img src="assets/exp_trail.webp" alt="A misty pine trail with a wooden signpost and footbridge" loading="lazy"><figcaption><b>Trailhead Woods</b><small>Level 1</small></figcaption></figure>
+        <figure class="plate"><img src="assets/exp_frost.webp" alt="A storm-bound snowy mountain pass" loading="lazy"><figcaption><b>Frostbite Pass</b><small>Level 6</small></figcaption></figure>
+        <figure class="plate"><img src="assets/exp_magma.webp" alt="Lava fields around a jagged crag" loading="lazy"><figcaption><b>Magma Throne</b><small>Level 26</small></figcaption></figure>
+        <figure class="plate"><img src="assets/exp_wyrm.webp" alt="A glacier cave shaped like a serpent's jaws" loading="lazy"><figcaption><b>Glacier Wyrm Den</b><small>Level 39</small></figcaption></figure>
+        <figure class="plate"><img src="assets/exp_sky.webp" alt="A molten meteor crater at sunset" loading="lazy"><figcaption><b>Skyfall Crater</b><small>Level 50</small></figcaption></figure>
+        <figure class="plate"><img src="assets/exp_gate.webp" alt="A stone arch framing a violet night sky" loading="lazy"><figcaption><b>Void Gate</b><small>Level 52</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Gear</p>
+      <h2>Over a hundred named items to hunt</h2>
+      <p class="lede">Uniques and Epics each carry a power of their own, from extra drops at dawn to steps that count double after your goal. Some only come from one expedition.</p>
+      <div class="gear">
+        <figure class="item epic"><div class="frame"><img src="assets/crown_of_the_first_dawn.webp" alt="" loading="lazy"></div><figcaption><span>Epic</span>Crown of the First Dawn</figcaption></figure>
+        <figure class="item unique"><div class="frame"><img src="assets/hearthfire_parka.webp" alt="" loading="lazy"></div><figcaption><span>Unique</span>Hearthfire Parka</figcaption></figure>
+        <figure class="item epic"><div class="frame"><img src="assets/ninetail_spirit.webp" alt="" loading="lazy"></div><figcaption><span>Epic</span>Ninetail Spirit</figcaption></figure>
+        <figure class="item unique"><div class="frame"><img src="assets/frostbite_boots.webp" alt="" loading="lazy"></div><figcaption><span>Unique</span>Frostbite Boots</figcaption></figure>
+        <figure class="item epic"><div class="frame"><img src="assets/compass_of_fate.webp" alt="" loading="lazy"></div><figcaption><span>Epic</span>Compass of Fate</figcaption></figure>
+        <figure class="item unique"><div class="frame"><img src="assets/spirit_fox_of_nine_trails.webp" alt="" loading="lazy"></div><figcaption><span>Unique</span>Will-o'-Wisp Fox</figcaption></figure>
+      </div>
+      <div class="rarities" aria-label="Rarities">
+        <span><i style="background:#8a8378"></i>Common</span><span><i style="background:#4a8cff"></i>Magic</span><span><i style="background:var(--rare)"></i>Rare</span><span><i style="background:#3cc43c"></i>Set</span><span><i style="background:var(--unique)"></i>Unique</span><span><i style="background:var(--epic)"></i>Epic</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="wrap joinbox">
+      <div>
+        <p class="eyebrow">Walk with us</p>
+        <h2>Join the camp before launch</h2>
+        <p class="lede">The Discord is where testers share their finds, report bugs and help shape the next expeditions. Come say hello.</p>
+        <div class="cta" style="margin-top:26px">
+          <a class="btn solid js-discord" id="discordBtn" href="#join" target="_blank" rel="noopener">Join the Discord</a>
+        </div>
+        <p class="pending" id="discordPending" hidden>Invite link coming soon.</p>
+      </div>
+      <div class="card">
+        <h3>Contact</h3>
+        <p>Press, partnerships or questions about the game.</p>
+        <div class="mail">
+          <code id="mailText"></code>
+          <button class="btn ghost small" id="copyMail" type="button">Copy</button>
+        </div>
+        <p class="copied" id="copied" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="studio" href="#top"><img src="assets/creative-lion.webp" alt="Creative Lion logo"><span><b>Creative <em>Lion</em></b><small>Game studio</small></span></a>
+    <p>© 2026 Creative Lion. Skyward, My Friend is in closed testing.</p>
+  </div>
+</footer>
+
+<script>
+/* Fill these in: the Discord invite and the contact address. */
+const DISCORD = "https://discord.gg/PnmYt9c4G";
+const EMAIL = "igorisandrijanovas@gmail.com";
+
+document.querySelectorAll('.js-discord').forEach(a=>{
+  if(DISCORD){a.href=DISCORD;a.target="_blank";a.rel="noopener"}
+  else{a.href="#join";a.removeAttribute('target')}
+});
+if(!DISCORD){document.getElementById('discordPending').hidden=false}
+const mt=document.getElementById('mailText');mt.textContent=EMAIL;
+document.getElementById('copyMail').addEventListener('click',()=>{
+  const done=m=>{document.getElementById('copied').textContent=m};
+  try{navigator.clipboard.writeText(EMAIL).then(()=>done('Copied to your clipboard.'),()=>{selectMail();done('Selected. Press copy on your keyboard.')})}
+  catch(e){selectMail();done('Selected. Press copy on your keyboard.')}
+});
+function selectMail(){const r=document.createRange();r.selectNodeContents(mt);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+</script>
