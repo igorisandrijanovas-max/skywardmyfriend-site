@@ -77,6 +77,12 @@ section{padding-block:clamp(64px,9vw,112px)}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:29px;display:block;background:#000}
 .vcap{margin-top:12px;text-align:center;font-size:14px;color:var(--mute)}
 
+/* trailer */
+.trailer{padding-block:clamp(40px,6vw,72px) 0}
+.tv{position:relative;margin-top:24px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #000c;background:#000;max-width:100%}
+.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tnote{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:70ch}
+
 /* expeditions */
 .exp{background:linear-gradient(180deg,var(--night),#16120e 40%,var(--night))}
 .plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
@@ -143,13 +149,24 @@ footer p{margin:0;color:var(--mute);font-size:14px}
       <h1 class="logo"><img src="assets/skyward-logo.webp" alt="Skyward, My Friend" width="1400" height="314"></h1>
       <p class="tag">Every real step you take moves your hiker further up the trail.</p>
       <div class="cta">
-        <a class="btn solid" href="#play">Watch it in play</a>
+        <a class="btn solid" href="#trailer">Watch the trailer</a>
         <a class="btn ghost js-discord" href="#join">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.2 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1L17.8 21a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.5-13.6ZM8.1 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
           Join the Discord
         </a>
       </div>
       <p class="soon">Coming soon to <b>Google Play</b></p>
+    </div>
+  </section>
+
+  <section class="trailer" id="trailer">
+    <div class="wrap">
+      <p class="eyebrow">Open beta trailer</p>
+      <h2>From couch to summit</h2>
+      <div class="tv">
+        <iframe src="https://www.youtube-nocookie.com/embed/7aLF81w45O0?rel=0" title="Skyward, My Friend – Open Beta Trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="tnote">Made with AI tools by a solo developer. If Skyward finds its players, the plan is to remake it with real artists and actors.</p>
     </div>
   </section>
 
